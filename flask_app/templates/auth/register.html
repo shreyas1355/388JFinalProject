@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Register</h2>
+
+<form method="POST">
+  {{ form.hidden_tag() }}
+
+  <div style="margin-bottom: 1rem;">
+    <label style="display: block; font-weight: bold;">Username</label>
+    {{ form.username }}
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label style="display: block; font-weight: bold;">Email</label>
+    {{ form.email }}
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label style="display: block; font-weight: bold;">Password</label>
+    {{ form.password }}
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label style="display: block; font-weight: bold;">Confirm Password</label>
+    {{ form.confirm }}
+  </div>
+
+  <button class="btn" type="submit">Register</button>
+</form>
+{% endblock %}

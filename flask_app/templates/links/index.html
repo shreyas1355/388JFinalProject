@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Your Saved Links</h2>
+
+<form method="GET" class="search-form">
+  <input type="text" name="search" placeholder="Search by tag or note">
+  <button class="btn" type="submit">Search</button>
+</form>
+
+<a class="btn" href="{{ url_for('links.new_link') }}">Add New Link</a>
+
+<ul class="links-list">
+  {% for link in links %}
+    <li class="link-card">
+
+      <a href="{{ link.url }}" target="_blank">
+        <strong>{{ link.title if link.title else link.url }}</strong>
+      </a>
+
+      {% if link.description %}
+        <p class="description">{{ link.description }}</p>
+      {% endif %}
+
+      {% if link.annotation %}
+        <p class="annotation">{{ link.annotation }}</p>
+      {% endif %}
+
+      <p class="tags">
+        {% for tag in link.tags %}
+          <span class="tag">{{ tag }}</span>
+        {% endfor %}
+      </p>
+
+      {% if current_user.is_authenticated and link.user_id == current_user.id %}
+        <form method="POST" action="{{ url_for('links.delete_link', link_id=link._id) }}">
+          <button class="btn danger">Delete</button>
+        </form>
+      {% endif %}
+
+      {% if link.is_public %}
+        <div class="comments">
+          <h4>Comments</h4>
+
+          {% for comment in link.comments %}
+            <p><strong>{{ comment.user }}:</strong> {{ comment.text }}</p>
+          {% else %}
+            <p><em>No comments yet</em></p>
+          {% endfor %}
+
+          {% if current_user.is_authenticated %}
+            <form method="POST" action="{{ url_for('links.add_comment', link_id=link._id) }}">
+              <textarea name="text" required></textarea>
+              <button class="btn">Add Comment</button>
+            </form>
+          {% else %}
+            <p><em>Log in to comment</em></p>
+          {% endif %}
+        </div>
+      {% endif %}
+
+    </li>
+  {% else %}
+    <li>No links saved yet.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

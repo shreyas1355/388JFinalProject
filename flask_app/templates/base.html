@@ -1,20 +1,30 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link
-      rel="stylesheet"
-      href="{{url_for('static',filename='compiled.css')}}"
-    />
-    {% if title %}
-        <title>{{ title }}</title>
-    {% else %}
-        <title>Movie Reviews</title>
-    {% endif %}
+  <meta charset="UTF-8">
+  <title>LinkNotes</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    {% block header %}
-    <h1>Overrideable Content</h1>
-    {% endblock %}
+
+  <nav class="navbar">
+    <h2>LinkNotes</h2>
+
+    <a href="{{ url_for('links.index') }}">Home</a>
+
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('links.new_link') }}">Add Link</a>
+      <a href="{{ url_for('auth.logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">Login</a>
+      <a href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+  </nav>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
 </body>
 </html>
