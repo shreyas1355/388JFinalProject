@@ -7,7 +7,6 @@ LinkNotes
 
 
 Team Members:
-
 Shreyas Bachu
 
 
@@ -41,6 +40,7 @@ MongoDB is used to store user accounts, saved links, and comments. The users col
 Describe what Python package or API you will use and how it will affect the user experience:
 
 The application uses the Requests and BeautifulSoup4 Python packages to automatically generate link previews when a user saves a URL. When a link is added, the app fetches the webpage and extracts metadata such as the page title and description, which are then displayed alongside the link. This improves the user experience by making saved links easier to recognize and browse without requiring users to manually enter descriptive information.
+
 
 
 
